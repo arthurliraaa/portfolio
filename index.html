@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try { document.documentElement.dataset.tema = localStorage.getItem('tema') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'escuro' : 'claro') } catch { document.documentElement.dataset.tema = 'claro' }</script>
+<title>Arthur Lira, Engenharia de Software</title>
+<meta name="description" content="Portfólio de Arthur Lira: automação, Python, SQL, APIs e aplicativos.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700&family=Instrument+Sans:wght@400;600&family=Spline+Sans+Mono&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<nav class="nav" aria-label="Principal"><a href="#inicio" class="marca">Arthur Lira</a><span><a href="#sobre">Sobre</a><a href="#trabalho">Trabalho</a><a href="#projetos">Projetos</a><a href="#habilidades">Habilidades</a><a href="#contato">Contato</a><button class="tema" type="button" aria-label="Tema escuro" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.500" fill="none" stroke="currentColor" stroke-width="2.500"/><path d="M12 2.500a9.500 9.500 0 0 1 0 19z" fill="currentColor"/></svg></button></span></nav>
+<div class="mensagem" aria-hidden="true"><small></small><b></b></div>
+
+<button class="botao seguir" type="button" aria-label="Seguir para a próxima parada">Seguir<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12.500l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+<main>
+<section id="inicio" class="raso" data-nome="01 Hero"><div class="palco">
+  <h1 class="gigante" style="--x:64;--y:150"><span>Eu pego</span><span>e transformo</span><span>em software.</span></h1>
+  <label class="doca balao m-grande" data-doca="mensagem" style="--x:716;--y:164;--w:660;--h:142"><span class="so-leitor">Escreva um gasto e acompanhe a mensagem pelo site</span><input maxlength="26" value="gastei 30 no mercado" autocomplete="off" spellcheck="false"></label>
+  <p class="destaque" style="--x:64;--y:708;--w:640">Sou Arthur Lira, de João Pessoa. Automatizo processos na Pacto Mais, estudo Engenharia de Software e já coloquei dois aplicativos no ar.</p>
+  <p class="acoes fim" style="--x:1376;--y:760"><a class="botao claro" href="curriculo-arthur-lira.pdf" target="_blank" rel="noopener" data-curriculo>Ver currículo</a><a class="botao" data-seguir href="#sobre">Siga a mensagem</a></p>
+</div></section>
+
+<section id="sobre" class="fundo" data-nome="02 Sobre"><div class="palco">
+  <h2 class="grande" style="--x:64;--y:160;--w:800">Comecei atendendo.<br>Hoje automatizo<br>o atendimento.</h2>
+  <img class="retrato" src="img/arthur.jpg" width="460" height="460" alt="Arthur Lira sorrindo" style="--x:64;--y:594;--w:216;--h:232">
+  <p class="destaque" style="--x:312;--y:586;--w:530">Antes de programar, dei aula de matemática e química. Na Pacto Mais, entrei pelo atendimento, ouvindo clientes. Hoje construo as automações que tiram trabalho repetido da equipe.</p>
+  <div class="doca balao" data-doca="chegada" style="--x:900;--y:160;--w:476;--h:136"></div>
+  <ol class="trajeto" style="--x:900;--y:352;--w:476">
+    <li><small>mai 2026 até hoje</small><b>Analista/Suporte de Atendimento e Automação de Processos</b><span>Pacto Mais</span></li>
+    <li><small>out 2025 a abr 2026</small><b>Estágio em atendimento e suporte</b><span>Pacto Mais</span></li>
+    <li><small>2025 a 2028</small><b>Engenharia de Software</b><span>UNINTER, 4º período</span></li>
+    <li><small>Cursos</small><span class="claro">Modelagem de Dados (Fundação Bradesco), Google IT Support, Network Defense (Cisco)</span></li>
+  </ol>
+</div></section>
+
+<section id="trabalho" class="baozi" data-nome="03 Trabalho"><div class="palco">
+  <h2 class="grande" style="--x:64;--y:124;--w:1200">O que já automatizei<br>na Pacto Mais.</h2>
+  <ol class="fluxos" style="--x:64;--y:344;--w:1312">
+    <li><b class="no">WhatsApp</b><i class="fio"><span>webhook e n8n</span></i><div class="doca balao" data-doca="chamado"></div><p>Cada atendimento vira registro sozinho. Protegi o fluxo com proxy reverso, dois fatores e backup.</p></li>
+    <li><b class="no">Atendimentos</b><i class="fio"><span>Microsoft Graph</span></i><b class="no">Painel no Excel</b><p>Mostra o volume de conversas e o tempo de primeira resposta e de resolução.</p></li>
+    <li><b class="no">Campanha</b><i class="fio"><span>webhooks e n8n</span></i><b class="no">SharePoint e GA4</b><p>Chatbot de um envio em massa, com link individual e captura de métricas.</p></li>
+    <li><b class="no">Formulário</b><i class="fio"><span>Power Automate</span></i><b class="no">MySQL</b><p>O fluxo confere se o CNPJ já existe antes de cadastrar o cliente.</p></li>
+    <li><b class="no">Conversas</b><i class="fio"><span>Python e API</span></i><b class="no">Base para IA</b><p>Um script lê o histórico pela API. É a base de um projeto de IA no WhatsApp.</p></li>
+  </ol>
+</div></section>
+
+<section id="projetos" class="grana" data-nome="04 Projetos, Grana Leve"><div class="palco">
+  <h2 class="gigante" style="--x:64;--y:108">Grana<br>Leve</h2>
+  <p class="medio" style="--x:64;--y:450;--w:600">Escreva como se fala e o gasto entra na conta.</p>
+  <p class="corpo" style="--x:64;--y:564;--w:600">App gratuito de controle financeiro. A frase é lida por regras que escrevi, sem IA, e nada é salvo antes de a pessoa conferir. Feito com JavaScript e Supabase.</p>
+  <ul class="provas" style="--x:64;--y:676;--w:680"><li><b>48 pessoas</b> ouvidas na pesquisa</li><li><b>297 testes</b> das regras de dinheiro</li><li><b>Acesso isolado</b> por conta, com teste</li></ul>
+  <p class="acoes" style="--x:64;--y:768"><a class="botao claro" href="https://grana-leve.vercel.app" target="_blank" rel="noopener">Abrir o Grana Leve</a><a href="https://github.com/arthurliraaa/grana-leve" target="_blank" rel="noopener">Ver o código</a></p>
+  <div class="celular" style="--x:846;--y:112;--w:392"><img src="img/grana-leve.png" alt="Tela Ganhos e gastos do Grana Leve"></div>
+  <div class="doca balao linha" data-doca="gasto" style="--x:836;--y:720;--w:540;--h:108"></div>
+</div></section>
+
+<section class="listai" data-nome="05 Projetos, Listaí"><div class="palco">
+  <h2 class="gigante" style="--x:660;--y:108">Listaí</h2>
+  <p class="medio" style="--x:660;--y:290;--w:640">A lista de compras se monta sozinha.</p>
+  <p class="corpo" style="--x:660;--y:408;--w:600">O que está acabando em casa entra na lista. No mercado, o app lê o código de barras e o preço da etiqueta por foto, sem enviar a imagem para lugar nenhum. Feito com React, TypeScript e Supabase.</p>
+  <ul class="provas" style="--x:660;--y:560;--w:700"><li><b>Casa compartilhada</b> entre aparelhos</li><li><b>107 testes</b> das regras da lista</li><li><b>Instala no celular</b> sem passar por loja</li></ul>
+  <p class="acoes" style="--x:660;--y:768"><a class="botao" href="https://listai-pi.vercel.app" target="_blank" rel="noopener">Abrir o Listaí</a><a href="https://github.com/arthurliraaa/listai" target="_blank" rel="noopener">Ver o código</a></p>
+  <div class="celular" style="--x:128;--y:112;--w:392"><img src="img/listai.png" alt="Tela Lista do Listaí"></div>
+  <div class="doca balao" data-doca="previsao" style="--x:64;--y:266;--w:520;--h:142"></div>
+</div></section>
+
+<section class="baozi" data-nome="06 Projetos, Baozi Store"><div class="palco">
+  <h2 class="gigante" style="--x:64;--y:140">Baozi Store</h2>
+  <p class="medio" style="--x:64;--y:370;--w:540">Uma loja de pão chinês contada em uma API.</p>
+  <p class="corpo" style="--x:64;--y:492;--w:540">Clientes, produtos e pedidos em Java e Spring Boot, em camadas. Se o cliente ou o produto não existe, o pedido volta com erro 400. Trabalho de back-end da graduação, com testes no Postman.</p>
+  <p class="acoes" style="--x:64;--y:768"><a class="botao" href="https://github.com/arthurliraaa/baozi-store" target="_blank" rel="noopener">Ver o código</a></p>
+  <pre class="json" style="--x:756;--y:378;--w:620;--h:420"><i>POST /pedidos</i>
+
+{
+  "cliente": { "id": 1 },
+  "produto": { "id": 1 },
+  "quantidade": 2
+}</pre>
+  <div class="doca balao" data-doca="pedido" style="--x:692;--y:690;--w:440;--h:128"></div>
+</div></section>
+
+<section id="habilidades" class="raso passos" data-nome="07 Habilidades"><div class="palco">
+  <h2 class="grande" style="--x:64;--y:112;--w:1200">Minhas ferramentas<br>e onde usei cada uma.</h2>
+  <div class="etapa" style="--x:64;--y:396;--w:316;--h:428"><h3>Recebe</h3><dl><div><dt>APIs REST</dt><dd>histórico de conversas por API</dd></div><div><dt>Webhooks</dt><dd>do WhatsApp ao Redmine</dd></div><div><dt>Microsoft Forms</dt><dd>pré-cadastro de clientes</dd></div><div><dt>WhatsApp Business</dt><dd>contas validadas para campanhas</dd></div></dl><div class="doca balao" data-doca="recebe"></div></div>
+  <div class="etapa" style="--x:396;--y:396;--w:316;--h:428"><h3>Entende</h3><dl><div><dt>Python</dt><dd>script de conversas e um jogo 2D</dd></div><div><dt>Java e Spring Boot</dt><dd>API da Baozi Store</dd></div><div><dt>n8n</dt><dd>Redmine e campanha</dd></div><div><dt>Power Automate</dt><dd>cadastro com checagem de CNPJ</dd></div></dl><div class="doca balao" data-doca="entende"></div></div>
+  <div class="etapa" style="--x:728;--y:396;--w:316;--h:428"><h3>Guarda</h3><dl><div><dt>MySQL</dt><dd>cadastros no trabalho</dd></div><div><dt>PostgreSQL</dt><dd>Grana Leve e Listaí</dd></div><div><dt>Supabase</dt><dd>login e regras de acesso</dd></div><div><dt>Excel e SharePoint</dt><dd>histórico semanal do Redmine</dd></div></dl><div class="doca balao" data-doca="guarda"></div></div>
+  <div class="etapa" style="--x:1060;--y:396;--w:316;--h:428"><h3>Mostra</h3><dl><div><dt>JavaScript</dt><dd>Grana Leve, do zero</dd></div><div><dt>TypeScript e React</dt><dd>Listaí, do zero</dd></div><div><dt>HTML e CSS</dt><dd>os dois apps e este site</dd></div><div><dt>Testes</dt><dd>mais de 400, automáticos, nos apps</dd></div></dl><div class="doca balao" data-doca="mostra"></div></div>
+  <p class="corpo" style="--x:64;--y:842;--w:1100">Também no dia a dia: Git, GitHub, Postman, Vercel e IA para programar. Inglês B1.</p>
+</div></section>
+
+<section id="contato" class="contato" data-nome="08 Contato"><div class="doca cheia" data-doca="fim"></div><div class="palco">
+  <h2 class="gigante" style="--x:64;--y:124">Agora escreva<br>a sua.</h2>
+  <svg class="cabos" aria-hidden="true"></svg>
+  <div class="escrever" style="--x:64;--y:512;--w:620;--h:172"><label class="so-leitor" for="oi">Sua mensagem para o Arthur</label><textarea id="oi" maxlength="600" placeholder="Oi, Arthur! Vi seu portfólio e..."></textarea></div>
+  <p class="aviso" role="status" style="--x:64;--y:704;--w:620">Escreva e escolha por onde mandar.</p>
+  <ul class="canais" style="--x:936;--y:340;--w:440">
+    <li><a data-canal="WhatsApp" href="https://wa.me/5583986512479" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span><b>WhatsApp</b>(83) 98651-2479</span></a></li>
+    <li><a data-canal="E-mail" href="mailto:arthurlira1603@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h19A1.5 1.5 0 0 1 23 5.5v.6l-11 6.7L1 6.100v-.6A1.500 1.500 0 0 1 2.500 4zM1 8.400l11 6.700 11-6.700v10.100a1.500 1.500 0 0 1-1.500 1.500h-19A1.500 1.500 0 0 1 1 18.500z"/></svg><span><b>E-mail</b>arthurlira1603@gmail.com</span></a></li>
+    <li><a data-canal="LinkedIn" href="https://www.linkedin.com/in/arthurkarlos/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span><b>LinkedIn</b>arthurkarlos</span></a></li>
+    <li><a data-canal="Instagram" href="https://www.instagram.com/arthur_karlos/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span><b>Instagram</b>@arthur_karlos</span></a></li>
+  </ul>
+  <a class="volta" href="https://github.com/arthurliraaa" target="_blank" rel="noopener" style="--x:64;--y:796">Meu código no GitHub</a>
+  <a class="volta" href="curriculo-arthur-lira.pdf" target="_blank" rel="noopener" data-curriculo style="--x:320;--y:796">Meu currículo em PDF</a>
+  <a class="volta fim" href="#inicio" style="--x:1376;--y:796">Voltar ao começo</a>
+  <footer class="rodape" style="--x:64;--y:850">© 2026 Arthur Lira. Todos os direitos reservados.</footer>
+</div></section>
+</main>
+<dialog class="curriculo" aria-label="Currículo de Arthur Lira">
+  <span class="nome" aria-hidden="true"></span>
+  <div class="dentro">
+  <div class="barra"><b>Currículo</b><a class="botao" href="curriculo-arthur-lira.pdf" download="Curriculo Arthur Lira.pdf">Baixar PDF</a><button class="fechar" type="button">Fechar</button></div>
+  <div class="paginas" tabindex="0" role="group" aria-label="Páginas do currículo">
+    <p class="dica">Toque na página para aproximar.</p>
+    <!-- curriculo -->
+    <div class="pagina" style="aspect-ratio:893/1264"><img data-src="img/curriculo-1.svg" alt="Página 1 de 2 do currículo. O texto completo está no PDF, no botão Baixar."><a href="mailto:arthurlira1603@gmail.com" target="_blank" rel="noopener" aria-label="arthurlira1603@gmail.com" style="left:46.36%;top:13.37%;width:23.96%;height:1.82%"></a><a href="https://www.linkedin.com/in/arthurkarlos" target="_blank" rel="noopener" aria-label="LinkedIn" style="left:71.89%;top:13.37%;width:7.73%;height:1.82%"></a><a href="https://github.com/arthurliraaa" target="_blank" rel="noopener" aria-label="GitHub" style="left:81.08%;top:13.37%;width:6.61%;height:1.82%"></a></div>
+    <div class="pagina" style="aspect-ratio:893/1264"><img data-src="img/curriculo-2.svg" alt="Página 2 de 2 do currículo. O texto completo está no PDF, no botão Baixar."><a href="https://listai-pi.vercel.app/" target="_blank" rel="noopener" aria-label="aplicativo" style="left:17.92%;top:32.75%;width:8.73%;height:1.82%"></a><a href="https://github.com/arthurliraaa/listai" target="_blank" rel="noopener" aria-label="código" style="left:28.78%;top:32.75%;width:6.27%;height:1.82%"></a><a href="https://grana-leve.vercel.app/" target="_blank" rel="noopener" aria-label="aplicativo" style="left:23.85%;top:39.56%;width:8.73%;height:1.82%"></a><a href="https://github.com/arthurliraaa/grana-leve" target="_blank" rel="noopener" aria-label="código" style="left:34.71%;top:39.56%;width:6.27%;height:1.82%"></a><a href="https://github.com/arthurliraaa/baozi-store" target="_blank" rel="noopener" aria-label="código" style="left:23.85%;top:46.28%;width:6.27%;height:1.82%"></a></div>
+    <!-- /curriculo -->
+  </div>
+  </div>
+</dialog>
+<script src="mensagem.js"></script>
+<script src="tema.js"></script>
+<script src="contato.js"></script>
+<script src="curriculo.js"></script>
+</body>
+</html>
