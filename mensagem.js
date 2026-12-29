@@ -23,82 +23,122 @@ function ler(frase) {
 }
 
 const celular = () => innerWidth <= 820;
+const secoes = $$('section'), etapas = $$('.etapa'), grande = $('.m-grande');
+// No celular a barra de endereço some e volta durante a rolagem: a altura só é relida quando a largura muda.
+let largura = 0, altura = 0, faixas = [];
 function medir() {
-  const passos = $('.passos'), extra = passos.offsetHeight - innerHeight;
+  if (!celular() || innerWidth !== largura) { largura = innerWidth; altura = innerHeight; }
+  const passos = $('.passos'), extra = passos.offsetHeight - altura;
+  const regua = document.body.appendChild(Object.assign(document.createElement('div'), { style: 'position:absolute;top:0;visibility:hidden;height:100lvh' }));
+  const maior = regua.offsetHeight || altura; regua.remove(); // altura da tela com a barra escondida
+  const fundo = document.documentElement.scrollHeight - maior;
   let n = 0;
   for (const d of docas) {
     const topo = d.secao.offsetTop;
     const r = d.el.getBoundingClientRect();
+    d.caixa = { left: r.left + scrollX, top: r.top + scrollY, width: r.width, height: r.height }; // lugar na página
+    d.letra = letra(d, r);
     d.em = d.secao === passos
-      ? celular() ? Math.max(topo, r.top + r.height / 2 + scrollY - innerHeight * .5) // no celular a lista rola normalmente
+      ? celular() ? Math.max(topo, r.top + r.height / 2 + scrollY - altura * .5) // no celular a lista rola normalmente
         : topo + extra * (n++ / 3) * .85
-      : d.id === 'fim' ? topo : Math.max(topo, r.bottom + scrollY - (celular() ? innerHeight - 84 : innerHeight * .97)); // no celular, espera a doca aparecer acima do botão Seguir
+      : d.id === 'fim' ? (celular() ? Math.min(topo, fundo) : topo) : Math.max(topo, r.bottom + scrollY - (celular() ? altura - 84 : altura * .97)); // no celular, espera a doca aparecer acima do botão Seguir
   }
   // voo = trecho de rolagem em que a mensagem viaja. No computador é o caminho todo;
   // no celular é só a chegada, para ela não passar por cima do texto que a pessoa está lendo.
   docas.forEach((d, k) => {
     if (!k) return;
     const caminho = d.em - docas[k - 1].em, dentro = d.em - d.secao.offsetTop;
-    d.voo = !celular() ? caminho : Math.min(caminho, d.secao !== passos && dentro > 40 ? Math.min(dentro, innerHeight * .6) : innerHeight * .5);
+    d.voo = !celular() ? caminho : Math.min(caminho, d.secao !== passos && dentro > 40 ? Math.min(dentro, altura * .6) : altura * .5);
   });
+  faixas = secoes.map(el => ({ el, topo: el.offsetTop, fim: el.offsetTop + el.offsetHeight }));
 }
 
 const mistura = (a, b, p) => a + (b - a) * p;
 const suave = p => p * p * (3 - 2 * p);
 const limite = p => Math.min(1, Math.max(0, p));
-const letra = d => { // tamanho do texto cabe sempre na doca
+const letra = (d, r) => { // tamanho do texto cabe sempre na doca
   if (d.id === 'fim') return 28;
-  const r = d.el.getBoundingClientRect(), f = falas[d.id], n = f[1].length + (f[2] ? f[2].length + 3 : 0);
+  const f = falas[d.id], n = f[1].length + (f[2] ? f[2].length + 3 : 0);
   if (d.id === 'mensagem') return parseFloat(getComputedStyle(entrada).fontSize);
   return Math.min(r.height * (f[0] ? .3 : .42), 30, (r.width - 40) / (n * .56));
 };
 
-function desenhar() {
-  const y = scrollY;
+// Só mexe na página quando o valor muda: escrever à toa custa caro no celular.
+const feito = new Map();
+const mudou = (nome, valor) => feito.get(nome) !== valor && (feito.set(nome, valor), true);
+
+// No celular o balão persegue a rolagem com suavidade (posto = parada + trecho do voo) e fica preso à página,
+// então nunca treme, mesmo quando o aparelho atrasa um quadro.
+let posto = null, antes = 0;
+function desenhar(agora) {
+  const y = scrollY, solto = celular();
   let i = 0;
   while (i < docas.length - 2 && y >= docas[i + 1].em) i++;
+  let p = limite(((y - docas[i + 1].em) / docas[i + 1].voo + .92) / .84);
+  p = calmo.matches ? Math.round(p) : p;
+  if (solto && !calmo.matches && posto != null) {
+    const falta = i + p - posto;
+    if (Math.abs(falta) > .002) {
+      const dt = agora ? Math.min(50, agora - antes || 16) : 0;
+      posto += falta * (1 - Math.exp(-dt / 70));
+      i = Math.min(Math.floor(posto), docas.length - 2); p = posto - i;
+      agendar();
+    } else posto = i + p;
+  } else posto = i + p;
+  antes = agora || antes;
   const a = docas[i], b = docas[i + 1];
-  let p = limite(((y - b.em) / b.voo + .92) / .84);
-  p = calmo.matches ? Math.round(p) : suave(p);
+  p = calmo.matches ? p : suave(p);
 
-  const ra = a.el.getBoundingClientRect(), rb = b.el.getBoundingClientRect(), s = msg.style;
-  const parada = celular() && (p === 0 || p === 1); // parada, rola junto com a página e não treme
-  s.position = parada ? 'absolute' : '';
-  s.transform = `translate(${mistura(ra.left, rb.left, p)}px,${mistura(ra.top, rb.top, p) + (parada ? y : 0)}px)`;
-  s.width = mistura(ra.width, rb.width, p) + 'px';
-  s.height = mistura(ra.height, rb.height, p) + 'px';
-  s.borderRadius = b.id === 'fim' && p > .97 ? '0' : '';
-  s.setProperty('--chegada', b.id === 'fim' ? limite(p * 1.25) * 100 + '%' : '0%'); // no tema escuro a mensagem escurece ao tomar a tela
-  s.visibility = i === 0 && p === 0 ? 'hidden' : 'visible';
-  $('.m-grande').style.visibility = i === 0 && p === 0 ? '' : 'hidden';
+  const ra = solto ? a.caixa : a.el.getBoundingClientRect(), rb = solto ? b.caixa : b.el.getBoundingClientRect(), s = msg.style;
+  const la = solto ? a.letra : letra(a, ra), lb = solto ? b.letra : letra(b, rb);
+  const escondida = i === 0 && p === 0;
+  if (mudou('solto', solto)) s.position = solto ? 'absolute' : '';
+  s.transform = `translate3d(${mistura(ra.left, rb.left, p)}px,${mistura(ra.top, rb.top, p)}px,0)`;
+  const larg = mistura(ra.width, rb.width, p) + 'px', alt = mistura(ra.height, rb.height, p) + 'px';
+  if (mudou('larg', larg)) s.width = larg;
+  if (mudou('alt', alt)) s.height = alt;
+  const reto = b.id === 'fim' && p > .97, chegada = b.id === 'fim' ? limite(p * 1.25) * 100 + '%' : '0%';
+  if (mudou('reto', reto)) s.borderRadius = reto ? '0' : '';
+  if (mudou('chegada', chegada)) s.setProperty('--chegada', chegada); // no tema escuro a mensagem escurece ao tomar a tela
+  if (mudou('escondida', escondida)) { s.visibility = escondida ? 'hidden' : 'visible'; grande.style.visibility = escondida ? '' : 'hidden'; }
 
   // O texto é apagado e digitado de novo no ritmo da rolagem.
   const d = p < .5 ? a : b, f = falas[d.id], q = limite(p < .5 ? (.5 - p) / .2 : (p - .5) / .2);
   const corte = t => t.slice(0, Math.ceil(t.length * q));
-  rotulo.textContent = q > .6 ? f[0] : '';
-  msg.classList.toggle('linha', !!f[2]);
-  texto.replaceChildren(...(f[2] ? [f[1], f[2]] : [f[1]]).map(t => Object.assign(document.createElement('span'), { textContent: corte(t) })));
-  texto.style.fontSize = mistura(letra(a), letra(b), p) + 'px';
+  const cima = q > .6 ? f[0] : '', partes = (f[2] ? [f[1], f[2]] : [f[1]]).map(corte), corpo = mistura(la, lb, p) + 'px';
+  if (mudou('cima', cima)) rotulo.textContent = cima;
+  if (mudou('partes', partes.join('\n'))) {
+    msg.classList.toggle('linha', !!f[2]);
+    texto.replaceChildren(...partes.map(t => Object.assign(document.createElement('span'), { textContent: t })));
+  }
+  if (mudou('corpo', corpo)) texto.style.fontSize = corpo;
 
-  if (b.id === 'fim') b.secao.classList.toggle('chegou', p > .9);
+  const chegou = b.id === 'fim' && p > .9;
+  if (mudou('chegou', chegou)) docas.at(-1).secao.classList.toggle('chegou', chegou);
   const ativo = p < .5 ? a.id : b.id;
-  $$('.etapa').forEach((e, n) => e.classList.toggle('ativa', ['recebe', 'entende', 'guarda', 'mostra'][n] === ativo));
-  const noTopo = $$('section').find(s => { const r = s.getBoundingClientRect(); return r.top <= 50 && r.bottom > 50; });
-  nav.classList.toggle('clara', !!noTopo && noTopo.matches('.fundo,.grana'));
-  const embaixo = $$('section').find(s => { const r = s.getBoundingClientRect(); return r.top <= innerHeight - 40 && r.bottom > innerHeight - 40; });
-  botaoSeguir.classList.toggle('clara', !!embaixo && embaixo.matches('.fundo,.grana'));
-  if (embaixo) botaoSeguir.style.setProperty('--anel', getComputedStyle(embaixo).backgroundColor); // separa o botão do que estiver atrás
-  botaoSeguir.classList.toggle('pronto', (i > 0 || p > .5) && !(b.id === 'fim' && p > .3));
-  const cor = noTopo && getComputedStyle(noTopo).backgroundColor;
-  nav.style.setProperty('--cor', !cor || cor === 'rgba(0, 0, 0, 0)' ? (b.id === 'fim' && p > .97 ? 'var(--fim)' : 'var(--raso)') : cor);
+  if (mudou('ativo', ativo)) etapas.forEach((e, n) => e.classList.toggle('ativa', ['recebe', 'entende', 'guarda', 'mostra'][n] === ativo));
+  const em = v => faixas.find(s => s.topo <= y + v && s.fim > y + v)?.el, tema = document.documentElement.dataset.tema;
+  const noTopo = em(50), embaixo = em(innerHeight - 40), escuro = s => !!s && s.matches('.fundo,.grana'), tomou = b.id === 'fim' && p > .97;
+  if (mudou('topo', noTopo) | mudou('temaTopo', tema) | mudou('tomou', tomou)) {
+    const cor = noTopo && getComputedStyle(noTopo).backgroundColor;
+    nav.classList.toggle('clara', escuro(noTopo));
+    nav.style.setProperty('--cor', !cor || cor === 'rgba(0, 0, 0, 0)' ? (tomou ? 'var(--fim)' : 'var(--raso)') : cor);
+  }
+  if (mudou('embaixo', embaixo) | mudou('temaEmbaixo', tema)) {
+    botaoSeguir.classList.toggle('clara', escuro(embaixo));
+    if (embaixo) botaoSeguir.style.setProperty('--anel', getComputedStyle(embaixo).backgroundColor); // separa o botão do que estiver atrás
+  }
+  const pronto = (i > 0 || p > .5) && !(b.id === 'fim' && p > .3);
+  if (mudou('pronto', pronto)) botaoSeguir.classList.toggle('pronto', pronto);
 }
 
 let pedido = 0;
-const agendar = () => { if (!pedido) pedido = requestAnimationFrame(() => { pedido = 0; desenhar(); }); };
+const agendar = () => { if (!pedido) pedido = requestAnimationFrame(t => { pedido = 0; desenhar(t); }); };
 if (!calmo.matches) document.documentElement.classList.add('animado');
 const refazer = () => { falas = ler(entrada.value.trim() || 'gastei 30 no mercado'); medir(); agendar(); };
 addEventListener('scroll', agendar, { passive: true });
-addEventListener('resize', refazer);
+addEventListener('resize', () => celular() && innerWidth === largura ? agendar() : refazer());
+new ResizeObserver(refazer).observe(document.body); // imagem ou fonte que chega depois muda os lugares
 entrada.addEventListener('input', refazer);
 entrada.addEventListener('keydown', e => { if (e.key === 'Enter') { entrada.blur(); seguir(); } });
 refazer(); document.fonts?.ready.then(refazer); addEventListener('load', refazer);
