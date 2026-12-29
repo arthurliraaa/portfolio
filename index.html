@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>try { document.documentElement.dataset.tema = localStorage.getItem('tema') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'escuro' : 'claro') } catch { document.documentElement.dataset.tema = 'claro' }</script>
+<script>if (!location.hash && !location.search.includes('parado') && !matchMedia('(prefers-reduced-motion:reduce)').matches) document.documentElement.classList.add('abrindo')</script>
 <title>Arthur Lira, Engenharia de Software</title>
 <meta name="description" content="Portfólio de Arthur Lira: automação, Python, SQL, APIs e aplicativos.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,6 +12,7 @@
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
+<div class="abertura" aria-hidden="true"><div class="bolha"><i></i><i></i><i></i></div><p>Arthur Lira</p></div>
 <nav class="nav" aria-label="Principal"><a href="#inicio" class="marca">Arthur Lira</a><span><a href="#sobre">Sobre</a><a href="#trabalho">Trabalho</a><a href="#projetos">Projetos</a><a href="#habilidades">Habilidades</a><a href="#contato">Contato</a><button class="tema" type="button" aria-label="Tema escuro" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.500" fill="none" stroke="currentColor" stroke-width="2.500"/><path d="M12 2.500a9.500 9.500 0 0 1 0 19z" fill="currentColor"/></svg></button></span></nav>
 <div class="mensagem" aria-hidden="true"><small></small><b></b></div>
 
@@ -122,6 +124,7 @@
   </div>
   </div>
 </dialog>
+<script src="abertura.js"></script>
 <script src="mensagem.js"></script>
 <script src="tema.js"></script>
 <script src="contato.js"></script>

@@ -140,11 +140,12 @@ $$('.nav a,.volta').forEach(a => a.addEventListener('click', parar));
 // Entrada: a mensagem é digitada uma vez.
 if (!calmo.matches && scrollY < 10 && !location.search.includes('parado')) {
   const frase = entrada.value; let n = 0; entrada.value = '';
-  const t = setInterval(() => {
+  let t;
+  (window.abertura || Promise.resolve()).then(() => t = setInterval(() => {
     if (document.activeElement === entrada || scrollY > 10) n = frase.length;
     entrada.value = frase.slice(0, ++n);
     if (n >= frase.length) { clearInterval(t); entrada.value = frase; refazer(); }
-  }, 55);
+  }, 55));
 }
 
 // Os pontos correm pelos fios de "Trabalho" quando a seção entra na tela.

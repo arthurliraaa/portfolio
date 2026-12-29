@@ -150,4 +150,25 @@ section{position:relative;height:100svh;min-height:calc(var(--u)*900);overflow:c
  .animado .contato:not(.chegou) .canais li{transform:translateY(-60px) scale(.5)}
 }
 @media (max-width:389px){.nav{padding:4px 16px}.nav span{gap:10px;font-size:13px}.marca{font-size:18px}}
+/* Abertura: um balão "digitando" que voa até virar a mensagem do começo */
+.abertura{display:none}
+.abrindo .abertura,.voando .abertura{display:block;position:fixed;inset:0;z-index:10;animation:desiste 0s 6s forwards}
+.abertura::before{content:"";position:absolute;inset:0;background:var(--raso);transition:opacity .5s .1s}
+.abertura .bolha{position:absolute;left:calc(50% - 76px);top:calc(50% - 70px);width:152px;height:96px;display:flex;align-items:center;justify-content:center;gap:12px;background:var(--manga);border-radius:32px 32px 32px 6px;animation:nasce .5s cubic-bezier(.2,1.6,.4,1) backwards}
+.bolha i{width:16px;height:16px;border-radius:50%;background:var(--fundo);animation:digita .9s ease-in-out infinite}
+.bolha i:nth-child(2){animation-delay:.15s}.bolha i:nth-child(3){animation-delay:.3s}
+.abertura p{position:absolute;left:0;right:0;top:calc(50% + 48px);text-align:center;font:500 28px/1.3 var(--titulo);animation:sobe .5s .2s backwards}
+.abertura.indo{pointer-events:none}.abertura.indo::before,.abertura.indo p,.abertura.indo i{opacity:0;animation:none;transition:opacity .25s}
+.abertura.indo::before{transition:opacity .5s .1s}
+.abertura.indo .bolha{animation:none;transition:left .7s cubic-bezier(.6,0,.2,1),top .7s cubic-bezier(.6,0,.2,1),width .7s cubic-bezier(.6,0,.2,1),height .7s cubic-bezier(.6,0,.2,1),border-radius .7s}
+.abrindo .m-grande,.voando .m-grande{opacity:0}
+.abrindo #inicio :is(h1 span,.destaque,.acoes),.abrindo .nav{opacity:0}
+.entrou #inicio :is(h1 span,.destaque,.acoes){animation:sobe .6s cubic-bezier(.2,.9,.3,1) backwards}
+.entrou #inicio h1 span:nth-child(2){animation-delay:.08s}.entrou #inicio h1 span:nth-child(3){animation-delay:.16s}.entrou #inicio .destaque{animation-delay:.24s}.entrou #inicio .acoes{animation-delay:.32s}
+.entrou .nav{animation:aparece .6s backwards}
+@keyframes nasce{from{opacity:0;transform:scale(.4)}}
+@keyframes digita{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-12px);opacity:1}}
+@keyframes sobe{from{opacity:0;transform:translateY(28px)}}
+@keyframes aparece{from{opacity:0}}
+@keyframes desiste{to{visibility:hidden}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
