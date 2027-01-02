@@ -56,7 +56,7 @@
   <p class="corpo" style="--x:64;--y:564;--w:600">App gratuito de controle financeiro. A frase é lida por regras que escrevi, sem IA, e nada é salvo antes de a pessoa conferir. Feito com JavaScript e Supabase.</p>
   <ul class="provas" style="--x:64;--y:676;--w:680"><li><b>48 pessoas</b> ouvidas na pesquisa</li><li><b>297 testes</b> das regras de dinheiro</li><li><b>Acesso isolado</b> por conta, com teste</li></ul>
   <p class="acoes" style="--x:64;--y:768"><a class="botao claro" href="https://grana-leve.vercel.app" target="_blank" rel="noopener">Abrir o Grana Leve</a><a href="https://github.com/arthurliraaa/grana-leve" target="_blank" rel="noopener">Ver o código</a></p>
-  <div class="celular" style="--x:846;--y:112;--w:392"><img src="img/grana-leve.png" alt="Tela Ganhos e gastos do Grana Leve"></div>
+  <div class="celular" style="--x:846;--y:112;--w:392"><img src="img/grana-leve.png" alt="Tela inicial do Grana Leve, com quanto a pessoa tem e quanto está livre para gastar"></div>
   <div class="doca balao linha" data-doca="gasto" style="--x:836;--y:720;--w:540;--h:108"></div>
 </div></section>
 
@@ -108,7 +108,7 @@
   <a class="volta" href="https://github.com/arthurliraaa" target="_blank" rel="noopener" style="--x:64;--y:796">Meu código no GitHub</a>
   <a class="volta" href="curriculo-arthur-lira.pdf" target="_blank" rel="noopener" data-curriculo style="--x:320;--y:796">Meu currículo em PDF</a>
   <a class="volta fim" href="#inicio" style="--x:1376;--y:796">Voltar ao começo</a>
-  <footer class="rodape" style="--x:64;--y:850">© 2026 Arthur Lira. Todos os direitos reservados.</footer>
+  <footer class="rodape" style="--x:64;--y:850">© <span id="ano">2027</span> Arthur Lira. Todos os direitos reservados.</footer>
 </div></section>
 </main>
 <dialog class="curriculo" aria-label="Currículo de Arthur Lira">
@@ -124,6 +124,7 @@
   </div>
   </div>
 </dialog>
+<script>document.getElementById('ano').textContent = new Date().getFullYear()</script>
 <script src="abertura.js"></script>
 <script src="mensagem.js"></script>
 <script src="tema.js"></script>
